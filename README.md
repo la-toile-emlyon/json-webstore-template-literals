@@ -117,7 +117,7 @@ Utilisez une boucle `forEach` pour parcourir le tableau `products`, et pour chaq
 ![Preview card simple](./preview/card-iteration.png)
 
 
-## 3.a Bouton ajouter aux favoris
+### 3.a Bouton ajouter aux favoris
 
 Nous allons ajouter le bouton favoris sur l'image de chaque produit. Le bouton favoris est caché par défaut, mais il sera affiché lorsque l'utilisateur survolera la carte produit (ce comportement est géré par le CSS).
 Voici le code HTML :
@@ -138,7 +138,7 @@ Vous avez déjà généré du HTML avec Javascript, aussi nous vous fournissons 
 Le code ci-dessous doit être inséré dans la fonction `createProductCard(product)` après la création de l'élément `productImageDiv` (la div contenant l'image du produit).
 
 <details>
-<summary> Voir le code</summary>
+<summary>Voir le code</summary>
 
 
 ```js
@@ -171,12 +171,12 @@ productImageDiv.appendChild(favoriteButtonWrapper);
 </details>
 
 
-## 3.b Interaction pour le bouton favoris
+### 3.b Interaction pour le bouton favoris
 
 A présent, nous souhaitons qu'un clic sur le bouton favoris change l'état du produit (favori ou non favori) et modifie l'affichage du bouton (coeur plein si favori ou coeur vide).
 
 Pour cela, utilisez `addEventListener` pour **ajouter un écouteur d'événement `click` sur le bouton favoris** (qui porte la classe `favorite-button`).
-Lorsque l'utilisateur clique sur le bouton, faites en sorte d'ajouter ou de retirer la classe `is-favorite` sur la carte produit (`article` portant la classe `product-card`).
+Lorsque l'utilisateur clique sur le bouton, faites en sorte d'**ajouter ou de retirer la classe `is-favorite` sur la carte produit** (`article` portant la classe `product-card`).
 
 
 C'est cette classe qui permettra de changer l'affichage du bouton favoris grâce au CSS.
