@@ -111,3 +111,82 @@ Vous avez ajouté une carte pour un produit. Maintenant, il faut itérer sur tou
 Utilisez une boucle `forEach` pour parcourir le tableau `products`, et pour chaque produit, appelez la fonction `createProductCard(product)` et insérez la carte dans la section `#productsContainer`.
 
 ![Preview card simple](./preview/card-iteration.png)
+
+
+## 3.a Bouton ajouter aux favoris
+
+Nous allons ajouter le bouton favoris sur l'image de chaque produit. Le bouton favoris est caché par défaut, mais il sera affiché lorsque l'utilisateur survolera la carte produit (ce comportement est géré par le CSS).
+Voici le code HTML :
+
+```html
+<div class="favorite-button-wrapper hidden">
+  <button class="favorite-button" type="button" aria-label="Ajouter iPhone 5s aux favoris">
+    <i class="fa-regular fa-heart" aria-hidden="true"></i>
+    <i class="fa-solid fa-heart hidden" aria-hidden="true"></i>
+  </button>
+</div>
+```
+![carte-produit avec bouton favoris](./preview/card-with-favorite-button.png)
+
+Complétez, dans votre fonction `createProductCard(product)`, la carte produit avec un bouton permettant d'ajouter le produit aux favoris.
+
+Vous avez déjà généré du HTML avec Javascript, aussi nous vous fournissons le code à ajouter à votre fonctionpour créer le bouton favoris et l'insérer dans la carte produit.
+Le code ci-dessous doit être inséré dans la fonction `createProductCard(product)` après la création de l'élément `productImageDiv` (la div contenant l'image du produit).
+
+<details>
+<summary> Voir le code</summary>
+
+
+```js
+const favoriteButtonWrapper = document.createElement("div");
+favoriteButtonWrapper.classList.add("favorite-button-wrapper", "hidden");
+productImageDiv.appendChild(favoriteButtonWrapper);
+
+const favoriteButton = document.createElement("button");
+favoriteButton.classList.add("favorite-button");
+favoriteButton.type = "button";
+favoriteButton.setAttribute("aria-label", `Ajouter ${product.title} aux favoris`);
+
+// On crée les deux icônes de coeur (vide et plein) pour le bouton favoris
+const heartRegular = document.createElement("i");
+heartRegular.classList.add("fa-regular", "fa-heart");
+heartRegular.setAttribute("aria-hidden", "true");
+
+const heartSolid = document.createElement("i");
+heartSolid.classList.add("fa-solid", "fa-heart", "hidden");
+heartSolid.setAttribute("aria-hidden", "true");
+
+// On ajoute les icônes au bouton favoris
+favoriteButton.appendChild(heartRegular);
+favoriteButton.appendChild(heartSolid);
+
+// On ajoute le bouton favoris à la carte produit
+favoriteButtonWrapper.appendChild(favoriteButton);
+productImageDiv.appendChild(favoriteButtonWrapper);
+```
+</details>
+
+
+## 3.b Interaction pour le bouton favoris
+
+A présent, nous souhaitons qu'un clic sur le bouton favoris change l'état du produit (favori ou non favori) et modifie l'affichage du bouton (coeur plein si favori ou coeur vide).
+
+Pour cela, utilisez `addEventListener` pour **ajouter un écouteur d'événement `click` sur le bouton favoris** (qui porte la classe `favorite-button`).
+Lorsque l'utilisateur clique sur le bouton, faites en sorte d'ajouter ou de retirer la classe `is-favorite` sur la carte produit (`article` portant la classe `product-card`).
+
+
+C'est cette classe qui permettra de changer l'affichage du bouton favoris grâce au CSS.
+
+```css
+.product-card.is-favorite .favorite-button-wrapper {
+  display: block;
+  .fa-regular { display: none; }
+  .fa-solid { display: block; }
+}
+```
+
+L'ajout aux favoris
+![carte-produit avec bouton favoris actif](./preview/is-favorite-icon.png)
+
+- Pour accéder à la carte produit depuis le bouton, vous pouvez vous référer à l'élément en cours de création, ou utiliser `closest(".product-card")` (voir la méthode [Element.closest()](https://developer.mozilla.org/fr/docs/Web/API/Element/closest)).
+- Pour ajouter ou retirer la classe `is-favorite`, pensez à utiliser la méthode `toggle` de [Element.classList](https://developer.mozilla.org/fr/docs/Web/API/Element/classList).
