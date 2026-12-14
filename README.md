@@ -82,7 +82,7 @@ En Javascript, créer une carte produit basique avec les infos essentielles (ima
   
 ![Preview card simple](./preview/card-simple.png)
 
-Créez une fonction `createProductCard(product)` qui prend un objet `product` et retourne un élément `<article>` correspondant à la structure ci-dessus.
+Créez une fonction `createProductCard(product)` qui prend un objet `product` et retourne une chaîne HTML construite avec un gabarit littéral JavaScript (template literal, délimité par des accents graves). Utilisez l'interpolation `${...}` pour insérer les valeurs du produit correspondant à la structure ci-dessus :
 
 ```html
 <article class="product-card">
@@ -95,24 +95,26 @@ Créez une fonction `createProductCard(product)` qui prend un objet `product` et
   </div>
 </article>
 ```
-Vous pouvez utiliser les fonctions :
-- `createElement`, disponible sur `document`
-- `add` disponible sur [Element.classList](https://developer.mozilla.org/fr/docs/Web/API/Element/classList).
-- `appendChild`, disponible sur chaque _node_ (voir la doc de [appendChild](https://developer.mozilla.org/fr/docs/Web/API/Node/appendChild))
 
-Insérez ensuite cette carte dans la section `#productsContainer` de la page HTML.
-Utilisez `querySelector` pour sélectionner la section, puis `appendChild` pour ajouter la carte.
+Utilisez `querySelector` pour sélectionner la section, et la propriété `innerHTML` pour insérer le contenu HTML.. 
 
 ```html
 <section id="productsContainer" class="products flex flex-wrap" aria-label="Liste des smartphones">
   <!-- Les cartes produits seront ajoutées ici par JavaScript -->
 </section>
 ```
+
 ### 2. Itérer pour ajouter tous les produits
 
 Vous avez ajouté une carte pour un produit. Maintenant, il faut itérer sur tous les produits du tableau `products` et créer une carte pour chacun d'eux.
 
 Utilisez une boucle `forEach` pour parcourir le tableau `products`, et pour chaque produit, appelez la fonction `createProductCard(product)` et insérez la carte dans la section `#productsContainer`.
+
+Parcourez le tableau `products` pour créer une chaîne HTML par produit, puis affichez toutes les cartes dans `#productsContainer` avec `innerHTML`.
+
+> Alternative : 
+> Utilisez `map` pour parcourir le tableau `products` et créer une chaîne HTML pour chaque produit. Assemblez les chaînes avec `join("")`, puis affectez le résultat à `innerHTML` de la section `#productsContainer`.
+
 
 ![Preview card simple](./preview/card-iteration.png)
 
@@ -134,41 +136,7 @@ Voici le code HTML :
 
 Complétez, dans votre fonction `createProductCard(product)`, la carte produit avec un bouton permettant d'ajouter le produit aux favoris.
 
-Vous avez déjà généré du HTML avec Javascript, aussi nous vous fournissons le code à ajouter à votre fonctionpour créer le bouton favoris et l'insérer dans la carte produit.
-Le code ci-dessous doit être inséré dans la fonction `createProductCard(product)` après la création de l'élément `productImageDiv` (la div contenant l'image du produit).
-
-<details>
-<summary>Voir le code</summary>
-
-
-```js
-const favoriteButtonWrapper = document.createElement("div");
-favoriteButtonWrapper.classList.add("favorite-button-wrapper", "hidden");
-productImageDiv.appendChild(favoriteButtonWrapper);
-
-const favoriteButton = document.createElement("button");
-favoriteButton.classList.add("favorite-button");
-favoriteButton.type = "button";
-favoriteButton.setAttribute("aria-label", `Ajouter ${product.title} aux favoris`);
-
-// On crée les deux icônes de coeur (vide et plein) pour le bouton favoris
-const heartRegular = document.createElement("i");
-heartRegular.classList.add("fa-regular", "fa-heart");
-heartRegular.setAttribute("aria-hidden", "true");
-
-const heartSolid = document.createElement("i");
-heartSolid.classList.add("fa-solid", "fa-heart", "hidden");
-heartSolid.setAttribute("aria-hidden", "true");
-
-// On ajoute les icônes au bouton favoris
-favoriteButton.appendChild(heartRegular);
-favoriteButton.appendChild(heartSolid);
-
-// On ajoute le bouton favoris à la carte produit
-favoriteButtonWrapper.appendChild(favoriteButton);
-productImageDiv.appendChild(favoriteButtonWrapper);
-```
-</details>
+Ajoutez le balisage du bouton dans le gabarit littéral retourné par `createProductCard(product)`, à l'intérieur de la div `.product-image`. Personnalisez son libellé avec le titre du produit. Vous pouvez vous référer au modèle de carte produit fourni plus haut.
 
 
 ### 3.b Interaction pour le bouton favoris
