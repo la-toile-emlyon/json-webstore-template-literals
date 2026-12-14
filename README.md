@@ -82,7 +82,8 @@ En Javascript, créer une carte produit basique avec les infos essentielles (ima
   
 ![Preview card simple](./preview/card-simple.png)
 
-Pour un produit, vous pouvez créer un élément `<article>` avec la classe `product-card`, et y ajouter les éléments enfants correspondants à la structure HTML ci-dessous.
+Créez une fonction `createProductCard(product)` qui prend un objet `product` et retourne un élément `<article>` correspondant à la structure ci-dessus.
+
   ```html
   <article class="product-card">
     <div class="product-image">
@@ -95,16 +96,15 @@ Pour un produit, vous pouvez créer un élément `<article>` avec la classe `pro
   </article>
   ```
 
-Créez une fonction `createProductCard(product)` qui prend un objet `product` et retourne un élément `<article>` correspondant à la structure ci-dessus.
-
 Insérez ensuite cette carte dans la section `#productsContainer` de la page HTML.
+Utilisez `querySelector` pour sélectionner la section, puis `appendChild` pour ajouter la carte.
 
 ```html
 <section id="productsContainer" class="products flex flex-wrap" aria-label="Liste des smartphones">
   <!-- Les cartes produits seront ajoutées ici par JavaScript -->
 </section>
 ```
-### 2. Itérer sur tous les produits
+### 2. Itérer pour ajouter tous les produits
 
 Vous avez ajouté une carte pour un produit. Maintenant, il faut itérer sur tous les produits du tableau `products` et créer une carte pour chacun d'eux.
 
