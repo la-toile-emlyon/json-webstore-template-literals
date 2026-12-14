@@ -84,17 +84,21 @@ En Javascript, créer une carte produit basique avec les infos essentielles (ima
 
 Créez une fonction `createProductCard(product)` qui prend un objet `product` et retourne un élément `<article>` correspondant à la structure ci-dessus.
 
-  ```html
-  <article class="product-card">
-    <div class="product-image">
-      <img src="data/smartphones/media/iphone-5s/thumbnail.webp" alt="iPhone 5s, vue de face">
-    </div>
-    <div class="product-info">
-      <h3>iPhone 5s</h3>
-      <p class="product-description">L’iPhone 5s est un smartphone classique, réputé pour son format compact et ses fonctionnalités avancées à sa sortie. Bien qu’il s’agisse d’un modèle ancien, il offre toujours une expérience utilisateur fiable.</p>
-    </div>
-  </article>
-  ```
+```html
+<article class="product-card">
+  <div class="product-image">
+    <img src="data/smartphones/media/iphone-5s/thumbnail.webp" alt="iPhone 5s, vue de face">
+  </div>
+  <div class="product-info">
+    <h3>iPhone 5s</h3>
+    <p class="product-description">L’iPhone 5s est un smartphone classique, réputé pour son format compact et ses fonctionnalités avancées à sa sortie. Bien qu’il s’agisse d’un modèle ancien, il offre toujours une expérience utilisateur fiable.</p>
+  </div>
+</article>
+```
+Vous pouvez utiliser les fonctions :
+- `createElement`, disponible sur `document`
+- `add` disponible sur [Element.classList](https://developer.mozilla.org/fr/docs/Web/API/Element/classList).
+- `appendChild`, disponible sur chaque _node_ (voir la doc de [appendChild](https://developer.mozilla.org/fr/docs/Web/API/Node/appendChild))
 
 Insérez ensuite cette carte dans la section `#productsContainer` de la page HTML.
 Utilisez `querySelector` pour sélectionner la section, puis `appendChild` pour ajouter la carte.
@@ -187,6 +191,7 @@ C'est cette classe qui permettra de changer l'affichage du bouton favoris grâce
 
 L'ajout aux favoris permet d'afficher le coeur plein.
 ![carte-produit avec bouton favoris actif](./preview/is-favorite-icon.png)
+
 Le retrait des favoris permet d'afficher le coeur vide.
 ![carte-produit avec bouton favoris actif](./preview/is-not-favorite-icon.png)
 
