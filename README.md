@@ -213,32 +213,6 @@ Complétez la carte produit avec ces informations, en respectant la structure HT
 
 A présent vous pouvez choisir quelles fonctionnalités avancées vous souhaitez implémenter pour enrichir votre boutique en ligne.
 
-### Créer une page individuelle pour chaque produit
-
-A partir de la liste de produits, nous souhaitons pouvoir **accéder à une page individuelle pour chaque produit**, en cliquant sur l'image ou les infos du produit.
-
-Cette page utilisera les données du produit pour afficher les informations détaillées.
-
-Pour cela, vous allez devoir créer un fichier `product.html` qui sera la page individuelle pour chaque produit.
-
-Dans les liens vers les produits, vous allez devoir passer l'identifiant du produit dans l'URL, par exemple : `product.html?id=121` (la partie après le `?` est appelée _query string_).
-
-Vous pourrez ensuite récupérer cet identifiant dans `product.html` pour afficher les informations du produit correspondant.
-
-Créez un nouveau fichier .js `product.js` et ajoutez-le dans `product.html` avec un `<script src="product.js" defer></script>`.
-
-Dans ce script, vous pourrez
-- [ ] récupérer l'identifiant du produit dans l'URL
-- [ ] utiliser cet identifiant pour trouver le produit correspondant dans le tableau `products` (après avoir chargé les données depuis le fichier JSON).
-- [ ] afficher les informations du produit dans la page HTML.
-
-Pour récupérer l'identifiant du produit dans `product.html`, vous pouvez utiliser le code suivant :
-
-```js
-const params = new URLSearchParams(document.location.search)
-const productId = params.get("id")
-```
-
 ### Trier les produits
 
 Dans [index.html](./index.html), une "barre de contrôle" est présente au-dessus de la liste des produits.
@@ -264,6 +238,34 @@ Indices :
 - Pour filtrer un tableau d'objets, vous pouvez utiliser la méthode `filter()` de l'objet Array.
 - Pour rechercher une chaîne de caractères dans un tableau d'objets, vous pouvez utiliser la méthode `filter()` combinée à `includes()` ou `match()` sur les propriétés des objets.
 
+### Créer une page individuelle pour chaque produit
+
+A partir de la liste de produits, nous souhaitons pouvoir **accéder à une page individuelle pour chaque produit**, en cliquant sur l'image ou les infos du produit.
+
+![Page produit](./preview/product-page.png)
+
+Cette page utilisera les données du produit pour afficher les informations détaillées.
+
+Pour cela, vous disposez d'un fichier [product.html](./product.html). Pour l'instant il affiche le premier produit.
+Vous allez modifier le contenu avec les données de chaque produit, en fonction d'un paramètre d'URL que vous allez passer à la page.
+
+Dans les liens vers les produits, vous allez devoir passer l'identifiant du produit dans l'URL, par exemple : `product.html?id=121` (la partie après le `?` est appelée _query string_).
+
+Vous pourrez ensuite récupérer cet identifiant dans `product.html` pour afficher les informations du produit correspondant.
+
+Créez un nouveau fichier .js `product.js` et ajoutez-le dans `product.html` avec un `<script src="product.js" defer></script>`.
+
+Dans ce script, vous pourrez
+- [ ] récupérer l'identifiant du produit dans l'URL
+- [ ] utiliser cet identifiant pour trouver le produit correspondant dans le tableau `products` (après avoir chargé les données depuis le fichier JSON).
+- [ ] remplacer les informations du produit dans la page HTML.
+
+Pour récupérer l'identifiant du produit dans `product.js`, vous pouvez utiliser le code suivant :
+
+```js
+const params = new URLSearchParams(document.location.search)
+const productId = params.get("id")
+```
 
 ### Stocker les favoris dans un tableau
 
